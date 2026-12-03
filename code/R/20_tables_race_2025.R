@@ -19,7 +19,7 @@
 #   Added rows are written in italics. Every other row reproduces the
 #   published FDIC numbers (checked against the 2025 appendix PDF).
 #
-# TABLES WRITTEN (one sheet each in 2025/output/fdic2025_tables_with_race_R.xlsx)
+# TABLES WRITTEN (one sheet each in output/fdic2025_tables_with_race_R.xlsx)
 #   Main text: 1.3, 1.4, 3.1, 4.1, 4.2, A3.3
 #   Appendix:  A.1, A.2, A.5, A.6, A.7, B.1-B.5, C.1-C.4, D.1, D.4
 #
@@ -46,7 +46,7 @@
 #   * Family Income Level is hhincome (includes imputed income), not hhincome2.
 #
 # Run 10_build_race_2025.R first. Run from the repo root:
-#   Rscript 2025/code/R/20_tables_race_2025.R
+#   Rscript code/R/20_tables_race_2025.R
 # Packages: data.table, openxlsx
 # Garret Christensen, December 2026
 #==============================================================================
@@ -57,8 +57,8 @@ library(openxlsx)
 #------------------------------------------------------------------------------
 # SETTINGS (only assigned if not already set, so they can be overridden)
 #------------------------------------------------------------------------------
-if (!exists("path_work"))   path_work   <- "2025/data"                       # .rds files from 10_build_race_2025.R
-if (!exists("path_outdir")) path_outdir <- "2025/output"                     # Excel output folder
+if (!exists("path_work"))   path_work   <- "data"                       # .rds files from 10_build_race_2025.R
+if (!exists("path_outdir")) path_outdir <- "output"                     # Excel output folder
 if (!exists("xlfile"))      xlfile      <- file.path(path_outdir, "fdic2025_tables_with_race_R.xlsx")
 MIN_N <- 100                                                                  # FDIC 2025 publication threshold
 dir.create(path_outdir, showWarnings = FALSE, recursive = TRUE)

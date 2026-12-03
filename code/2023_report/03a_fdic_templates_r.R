@@ -42,8 +42,8 @@
 #    * Output goes to output/ as .xlsx files
 #
 #  INPUTS:
-#    data/hhmultiyear_analys.dta
-#    data/hhmultiyear/hhrep19_23.csv
+#    data/fdic_2023_release/hhmultiyear_analys.dta
+#    data/fdic_2023_release/hhmultiyear/hhrep19_23.csv
 #
 #  OUTPUTS:
 #    output/table_A_example.xlsx
@@ -61,7 +61,7 @@ library(haven)      # reads Stata .dta files
 library(survey)     # survey-weighted estimation
 library(openxlsx)   # writes Excel workbooks
 
-DATA_DIR   <- "data"
+DATA_DIR   <- "data/fdic_2023_release"
 OUTPUT_DIR <- "output"
 
 # ── Load data ───────────────────────────────────────────────────────────────

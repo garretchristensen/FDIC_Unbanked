@@ -36,7 +36,7 @@ clear all
 * Disable the "more" prompt so long output scrolls without pausing
 set more off
 
-global data   "data"     // input data directory (relative to repo root)
+global data   "data/fdic_2023_release"     // input data directory (relative to repo root)
 global output "output"   // output directory for .xlsx results
 
 * Store new variables as double-precision floats to avoid rounding in proportions

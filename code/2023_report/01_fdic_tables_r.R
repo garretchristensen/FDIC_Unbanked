@@ -14,8 +14,8 @@
 #           with Fay factor = 0.5, matching the report's variance methodology.
 #
 #  INPUTS:
-#    data/hhmultiyear_analys.dta    — Stata dataset, all survey years 2009-2023
-#    data/hhmultiyear/hhrep19_23.csv — 160 BRR replicate weights for 2019-2023
+#    data/fdic_2023_release/hhmultiyear_analys.dta    — Stata dataset, all survey years 2009-2023
+#    data/fdic_2023_release/hhmultiyear/hhrep19_23.csv — 160 BRR replicate weights for 2019-2023
 #
 #  OUTPUTS:
 #    output/table_1_1_unbanked_rates.xlsx
@@ -60,7 +60,7 @@ Y3 <- 2023   # most recent year
 MIN_N <- 30
 
 # File paths (relative to repo root)
-DATA_DIR   <- "data"
+DATA_DIR   <- "data/fdic_2023_release"
 OUTPUT_DIR <- "output"
 
 

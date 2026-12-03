@@ -27,7 +27,7 @@ global Y3    2023    // current (most recent) year
 * Minimum unweighted subpop N to publish an estimate; below this → "NA"
 global MIN_N 30
 
-global data   "data"
+global data   "data/fdic_2023_release"
 global output "output"
 
 /*----------------------------------------------------------------------------

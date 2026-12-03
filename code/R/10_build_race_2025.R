@@ -17,14 +17,14 @@
 #   SELFTEST rebuilds 2023 race the same way and stops unless it is identical
 #   to FDIC's published 2023 variables (29,483 of 29,483 households agree).
 #
-# OUTPUTS (written to 2025/data/)
+# OUTPUTS (written to data/)
 #   hh2025_race.rds        2025 single-year file (with its 160 replicate
 #                          weights) plus praceeth, praceeth2, praceeth3
 #   hh2021_2025_race.rds   2021, 2023 and 2025 households with the
 #                          characteristics, trend-table outcomes, race, and
 #                          single-year replicate weights (Appendix A.1, A.2, A.7)
 #
-# INPUT FILES (save in 2025/data/fdic_raw and 2025/data/census_raw)
+# INPUT FILES (save in data/fdic_raw and data/census_raw)
 #   FDIC: https://www.fdic.gov/household-survey/data-downloads-and-resources
 #     hh2025_analys.csv        single-year (2025) analysis file with replicate weights
 #     hh_multiyear_analys.csv  multi-year analysis file (no replicate weights)
@@ -36,7 +36,7 @@
 # The Census "sponsor" file FDIC used differs from the public file only in
 # seven county/metro variables; we take only PTDTRACE and PEHSPNON from it.
 #
-# Run from the repo root (FDIC_Unbanked):  Rscript 2025/code/R/10_build_race_2025.R
+# Run from the repo root (FDIC_Unbanked):  Rscript code/R/10_build_race_2025.R
 # Packages: data.table
 # Garret Christensen, December 2026
 #==============================================================================
@@ -48,9 +48,9 @@ library(data.table)
 # Each setting is only assigned if it does not already exist, so you can
 # override it before source()-ing this file (e.g. path_census25 <- "...").
 #------------------------------------------------------------------------------
-if (!exists("path_fdicraw"))   path_fdicraw   <- "2025/data/fdic_raw"                    # FDIC downloads
-if (!exists("path_censusraw")) path_censusraw <- "2025/data/census_raw"                  # Census downloads
-if (!exists("path_work"))      path_work      <- "2025/data"                             # .rds files written here
+if (!exists("path_fdicraw"))   path_fdicraw   <- "data/fdic_raw"                    # FDIC downloads
+if (!exists("path_censusraw")) path_censusraw <- "data/census_raw"                  # Census downloads
+if (!exists("path_work"))      path_work      <- "data"                             # .rds files written here
 if (!exists("path_census25"))  path_census25  <- file.path(path_censusraw, "jun25pub.csv")  # June 2025 person file
 if (!exists("path_census23"))  path_census23  <- file.path(path_censusraw, "jun23pub.csv")  # June 2023 (self-test)
 if (!exists("SELFTEST"))       SELFTEST       <- TRUE   # FALSE skips the 2023 check (needs jun23pub.csv)

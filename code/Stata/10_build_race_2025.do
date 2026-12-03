@@ -19,7 +19,7 @@
     3 Dec 2026: 29,483 of 29,483 households agree on all three variables, and
     unbanked rates by praceeth3 match 2023 report Table 1.1 exactly.
 
-  OUTPUTS (written to 2025/data/)
+  OUTPUTS (written to data/)
     hh2025_race.dta         2025 single-year file (with its 160 replicate
                             weights) plus praceeth, praceeth2, praceeth3
     hh2021_2025_race.dta    2021, 2023 and 2025 households with the
@@ -27,7 +27,7 @@
                             and single-year replicate weights (for Appendix
                             tables A.1, A.2 and A.7, which span several years)
 
-  INPUT FILES (save in 2025/data/fdic_raw and 2025/data/census_raw)
+  INPUT FILES (save in data/fdic_raw and data/census_raw)
     FDIC: https://www.fdic.gov/household-survey/data-downloads-and-resources
       hh2025_analys.csv        single-year (2025) analysis file with replicate weights
       hh_multiyear_analys.csv  multi-year analysis file (no replicate weights)
@@ -56,9 +56,9 @@ set type double        // keep IDs and weights at full precision on import
 *------------------------------------------------------------------------------
 * SETTINGS
 *------------------------------------------------------------------------------
-global fdicraw   "2025/data/fdic_raw"           // FDIC downloads
-global censusraw "2025/data/census_raw"         // Census downloads
-global work      "2025/data"                    // .dta files written here
+global fdicraw   "data/fdic_raw"           // FDIC downloads
+global censusraw "data/census_raw"         // Census downloads
+global work      "data"                    // .dta files written here
 
 global CENSUS25  "${censusraw}/jun25pub.csv"    // June 2025 person file (edit name if Census uses another)
 global CENSUS23  "${censusraw}/jun23pub.csv"    // June 2023 person file (self-test only)

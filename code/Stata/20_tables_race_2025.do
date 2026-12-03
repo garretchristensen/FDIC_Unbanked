@@ -22,7 +22,7 @@
     match to the published decimal, and Table A.2's estimates, 90%
     confidence intervals and differences match.
 
-  TABLES WRITTEN (one sheet each in 2025/output/fdic2025_tables_with_race.xlsx)
+  TABLES WRITTEN (one sheet each in output/fdic2025_tables_with_race.xlsx)
     Main text: 1.3, 1.4, 3.1, 4.1, 4.2, A3.3
     Appendix:  A.1, A.2, A.5, A.6, A.7, B.1-B.5, C.1-C.4, D.1, D.4
     (Not included: A.3/A.4/D.2/D.3 are by state/MSA, B.6 by reasons for not
@@ -67,8 +67,8 @@ set type double
 *------------------------------------------------------------------------------
 * SETTINGS
 *------------------------------------------------------------------------------
-global work    "2025/data"                                   // datasets from 10_build_race_2025.do
-global outdir  "2025/output"                                 // Excel output folder
+global work    "data"                                   // datasets from 10_build_race_2025.do
+global outdir  "output"                                 // Excel output folder
 global XLFILE  "${outdir}/fdic2025_tables_with_race.xlsx"    // one workbook, one sheet per table
 global MIN_N   100                                           // FDIC 2025 publication threshold (unweighted households)
 global WGT     repwgt0                                       // full-sample household weight

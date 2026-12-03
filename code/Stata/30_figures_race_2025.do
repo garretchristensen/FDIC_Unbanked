@@ -58,7 +58,7 @@
     stops unless they equal every number printed in the 2023 report's
     Figures 1.4, 1.2 and 5.2 (68 values).
 
-  OUTPUT (in 2025/output/; separate names so the R output is not overwritten)
+  OUTPUT (in output/; separate names so the R output is not overwritten)
     figures_stata/*.png                       the charts
     fdic2025_race_figures_data_stata.xlsx     the numbers behind them
 
@@ -76,9 +76,9 @@ set type double
 *------------------------------------------------------------------------------
 * SETTINGS
 *------------------------------------------------------------------------------
-global fdicraw "2025/data/fdic_raw"                                  // FDIC downloads
-global work    "2025/data"                                           // hh2025_race.dta from 10_build_race_2025.do
-global outdir  "2025/output"                                         // output folder
+global fdicraw "data/fdic_raw"                                  // FDIC downloads
+global work    "data"                                           // hh2025_race.dta from 10_build_race_2025.do
+global outdir  "output"                                         // output folder
 global figdir  "${outdir}/figures_stata"                             // PNGs go here
 global XLFIG   "${outdir}/fdic2025_race_figures_data_stata.xlsx"     // numbers behind the charts
 global MIN_N   100                                                   // FDIC 2025 suppression rule

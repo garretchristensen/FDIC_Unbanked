@@ -60,12 +60,12 @@
 #   Figures 1.4, 1.2 and 5.2. (No race breakdown of the other trends has
 #   been published, so those have no published numbers to check against.)
 #
-# OUTPUT (in 2025/output/)
+# OUTPUT (in output/)
 #   figures/*.png                      the charts
 #   fdic2025_race_figures_data.xlsx    the numbers behind them, all race groups
 #
 # Run 10_build_race_2025.R first. Run from the repo root:
-#   Rscript 2025/code/R/30_figures_race_2025.R
+#   Rscript code/R/30_figures_race_2025.R
 # Packages: data.table, ggplot2, ragg, openxlsx
 # Garret Christensen, December 2026
 #==============================================================================
@@ -77,9 +77,9 @@ library(openxlsx)
 #------------------------------------------------------------------------------
 # SETTINGS (only assigned if not already set, so they can be overridden)
 #------------------------------------------------------------------------------
-if (!exists("path_fdicraw")) path_fdicraw <- "2025/data/fdic_raw"           # FDIC downloads
-if (!exists("path_work"))    path_work    <- "2025/data"                    # hh2025_race.rds lives here
-if (!exists("path_outdir"))  path_outdir  <- "2025/output"                  # Excel file goes here
+if (!exists("path_fdicraw")) path_fdicraw <- "data/fdic_raw"           # FDIC downloads
+if (!exists("path_work"))    path_work    <- "data"                    # hh2025_race.rds lives here
+if (!exists("path_outdir"))  path_outdir  <- "output"                  # Excel file goes here
 path_figdir <- file.path(path_outdir, "figures")                            # PNGs go here
 dir.create(path_figdir, showWarnings = FALSE, recursive = TRUE)             # make the folder if needed
 MIN_N <- 100                                                                # FDIC 2025 suppression rule

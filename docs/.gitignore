@@ -1,0 +1,3 @@
+# Keep FDIC PDFs out of git but keep this directory tracked
+*
+!.gitignore

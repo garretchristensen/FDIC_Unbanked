@@ -41,7 +41,7 @@
 clear all
 set more off
 
-global data   "data"     // input data directory (relative to repo root)
+global data   "data/fdic_2023_release"     // input data directory (relative to repo root)
 global output "output"   // output directory for .xlsx results
 
 set type double
