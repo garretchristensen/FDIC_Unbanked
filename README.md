@@ -1,6 +1,9 @@
 # FDIC Unbanked Survey — Table Automation
 
-Stata code to reproduce tables from the [FDIC National Survey of Unbanked and Underbanked Households](https://www.fdic.gov/analysis/household-survey/) annual report.
+Stata and R code to reproduce tables from the [FDIC National Survey of Unbanked and Underbanked Households](https://www.fdic.gov/analysis/household-survey/) annual report.
+
+- `code/`: the 2019–2023 report tables and reusable table templates (sections below).
+- `2025/code/`: the 2025 report (renamed *How America Banks*). Its tables and charts are rebuilt with race/ethnicity added back, in parallel R and Stata versions. See [2025 survey](#2025-survey-tables-and-figures-with-raceethnicity-restored-2025coder-2025codestata).
 
 ---
 
@@ -89,7 +92,7 @@ Most advanced version. Type A is rewritten to use `svy: reg` (linear probability
 
 ---
 
-## 2025 survey: tables with race/ethnicity restored (`2025/code/R/`, `2025/code/Stata/`)
+## 2025 survey: tables and figures with race/ethnicity restored (`2025/code/R/`, `2025/code/Stata/`)
 
 The 2025 FDIC report and household file leave out race/ethnicity: `praceeth`, `praceeth2` and `praceeth3` are blank for 2025. Following the FDIC/Census instructions, race is rebuilt by merging the Census Bureau's raw person-level Supplement file onto the FDIC household file by `QSTNUM` + `OCCURNUM` and applying FDIC's own recode of `PTDTRACE`/`PEHSPNON`.
 
@@ -101,7 +104,19 @@ The R and Stata versions are parallel, with the same steps, row definitions, con
 | 2 | `2025/code/R/20_tables_race_2025.R` | `2025/code/Stata/20_tables_race_2025.do` | Writes one Excel sheet per 2025 table that breaks results down by household characteristics: main text 1.3, 1.4, 3.1, 4.1, 4.2, A3.3; appendix A.1, A.2, A.5–A.7, B.1–B.5, C.1–C.4, D.1, D.4. Output goes to `2025/output/fdic2025_tables_with_race_R.xlsx` (R) or `fdic2025_tables_with_race.xlsx` (Stata). Added rows are in italics. |
 | 3 | `2025/code/R/30_figures_race_2025.R` | `2025/code/Stata/30_figures_race_2025.do` | 2025 versions of the 2023 report's race charts, which the 2025 report dropped: unbanked rates by race 2009–2025 (2023 Figs. ES.2/1.4), and unbanked rates and no traditional credit by income and race (Figs. 1.2, 5.2), plus relative-income versions. Also race breakouts of five other 2025-report trends: smartphone access, nonbank money orders or check cashing, falling behind on bills, no traditional credit, and bank branch visits. Each trend stars groups whose latest change is significant at 10% (single-year replicate weights). PNGs in `2025/output/figures/` (Stata: `figures_stata/`), numbers for all seven race groups in `2025/output/fdic2025_race_figures_data.xlsx` (Stata: `..._stata.xlsx`). It first checks that the same code reproduces all 68 numbers printed in the 2023 versions. |
 
-R packages: `data.table`, `openxlsx`; the figures also need `ggplot2` and `ragg`. R takes about 4 minutes. Stata needs version 16+.
+**Running it.** From the repo root, run the steps in order:
+
+```bash
+Rscript 2025/code/R/10_build_race_2025.R    # about 15 seconds
+Rscript 2025/code/R/20_tables_race_2025.R   # about 4 minutes
+Rscript 2025/code/R/30_figures_race_2025.R  # about 20 seconds
+```
+
+In Stata, `do` the three files in `2025/code/Stata/` in the same order. If Stata is not started in the repo root, edit the commented `cd` line at the top of each file.
+
+R packages: `data.table`, `openxlsx`; the figures also need `ggplot2` and `ragg`. Stata needs version 16 or later (frames).
+
+Generated files go to `2025/output/` and are not committed; rerun the scripts to recreate them.
 
 **Inputs.** Save them in `2025/data/fdic_raw/` and `2025/data/census_raw/` (git-ignored).
 - FDIC ([downloads page](https://www.fdic.gov/household-survey/data-downloads-and-resources)): `hh2025_analys.csv` (single-year 2025 file with replicate weights), `hh_multiyear_analys.csv` (multi-year file), `single_yr_rep.csv` (single-year replicate weights).
@@ -112,7 +127,25 @@ R packages: `data.table`, `openxlsx`; the figures also need `ggplot2` and `ragg`
 - *Family Income Level* (main-text tables): it was in the 2023 main-text tables. The 2025 appendix tables already have it.
 - *Monthly income volatility* cannot be added: the 2025 survey dropped the question.
 
-**Validation.** The R version was run with the real FDIC files. The self-test passes: 29,483 of 29,483 households in 2023 get the same race as FDIC's. Every row that also appears in FDIC's published 2025 tables was compared with the PDFs. **4,173 of 4,184 cells match exactly**, including NAs, dashes, differences and significance stars. The other 11 are confidence-interval endpoints for a 2025–2023 difference in A.2/A.7, off by 0.1 at a rounding boundary. The Stata version implements the same calculations but has not been run.
+These are the only household characteristics that the 2023 tables had and the 2025 file leaves blank. The other variables that are filled in for 2023 but blank in 2025 are banking outcomes from questions that were dropped. The 2025 main text replaced the nominal dollar income brackets with *relative* family income (percentiles within state and year). The dollar brackets are unchanged and appear in the 2025 appendix as "Family Income Level."
+
+**Race groups in the charts.** The figures follow the 2023 report's conventions:
+- Lines over time show Black, Hispanic, White and AIAN households, with FDIC's caution that the AIAN sample is small (about 260–390 households a year).
+- Income × race charts show Black, Hispanic and White households only.
+- All seven groups are in the Excel files.
+- Native Hawaiian or Other Pacific Islander households are NA in 2025: only 91 were sampled, under the 100-household minimum.
+
+**Validation.** The R version was run with the real FDIC and Census files (Census posted `jun25pub.csv` on December 3, 2026).
+- **Race build:** all 30,258 FDIC 2025 households match a Census record. The 2023 self-test gives the same race as FDIC's for all 29,483 households.
+- **Tables:** every row that also appears in FDIC's published 2025 tables was compared with the PDFs. **4,173 of 4,184 cells match exactly**, including NAs, dashes, differences and significance stars. The other 11 are confidence-interval endpoints for a 2025–2023 difference in A.2/A.7, off by 0.1 at a rounding boundary.
+- **Figures:**
+  - The figures script reproduces all 68 numbers printed in the 2023 race charts.
+  - Each new trend's all-household values match FDIC's 2025 figures.
+  - The change tests for unbanked rates by race equal Table A.2's race rows.
+
+The Stata versions implement the same calculations but have not been run. Their output should match the R workbooks.
+
+**Known issue in the older code.** `code/01_...` uses the pre-2019 race variable `praceeth` but labels category 7 "Two or More Races". In that variable, category 7 is "Other", and any householder reporting Black counts as Black even if Hispanic. So those scripts do not reproduce the 2023 report's race rows, which use `praceeth3`. The 2025 code uses `praceeth3`.
 
 **FDIC 2025 methods reproduced.**
 - Replicate design: 160 successive-difference replicate weights, with the variance centred on the replicate mean (R `survey` default `mse = FALSE`; in Stata `svyset [iw=repwgt0], sdrweight(repwgt1-repwgt160) vce(sdr) dof(159)` *without* FDIC's sample `mse` option). This is what reproduces the published CIs.
@@ -126,14 +159,14 @@ R packages: `data.table`, `openxlsx`; the figures also need `ggplot2` and `ragg`
 
 ## Requirements
 
-**Stata scripts:** Stata 17 or later (the `collect` framework used in `03b` and `03c` requires Stata 17; `01` and `03a` require only Stata 15)
+**Stata scripts:** Stata 17 or later (the `collect` framework used in `03b` and `03c` requires Stata 17; `01` and `03a` require only Stata 15). The 2025 scripts need Stata 16 or later.
 
-**R scripts:** R 4.0 or later with packages: `haven`, `survey`, `dplyr`, `openxlsx`
+**R scripts:** R 4.0 or later with packages: `haven`, `survey`, `dplyr`, `openxlsx`. The 2025 scripts use `data.table`, `openxlsx`, `ggplot2` and `ragg`.
 
 ```r
-install.packages(c("haven", "survey", "dplyr", "openxlsx"))
+install.packages(c("haven", "survey", "dplyr", "openxlsx", "data.table", "ggplot2", "ragg"))
 ```
 
-**Data:** `hhmultiyears.zip` downloaded from the FDIC website and extracted to `data/` (see Setup above)
+**Data:** `hhmultiyears.zip` downloaded from the FDIC website and extracted to `data/` (see Setup above). The 2025 scripts read their own inputs from `2025/data/` (see the 2025 section).
 
 **Output directory:** `output/` must exist in the repo root (already tracked in git via `.gitkeep`)
